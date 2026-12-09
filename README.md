@@ -10,6 +10,17 @@ It answers with JSON:
 
 The trained adapter is on the Hugging Face Hub: [Sowmipriya/moderation-lora](https://huggingface.co/Sowmipriya/moderation-lora).
 
+## Why fine-tune an open-weight model
+
+- **Your data stays with you.** Training and inference both run on hardware you control. User content never has to be sent to a third-party moderation API, which matters for private, regulated or user-generated content.
+- **It learns your policy, not someone else's.** A general model guesses what "unsafe" means. A fine-tuned model learns your categories, your labelling style and your edge cases from your own examples. To change the policy, you edit `moderation/policy.py` and retrain.
+- **Much better results than the base model.** On the test set, fine-tuning raised prompt-safety accuracy from 0.65 to 0.87, response-safety accuracy from 0.67 to 0.87, and category micro-F1 from 0.21 to 0.68 (see [Results](#results)).
+- **Reliable, structured output.** The fine-tuned model returns valid JSON 100% of the time, so it can be dropped straight into a moderation pipeline.
+- **Small, fast and cheap to run.** The base model has only 1.5B parameters and the adapter is about 70 MB. It runs on a single GPU or on a laptop (Apple Silicon or CPU), with no per-request fees and no rate limits.
+- **You own it.** The weights are yours, released under Apache-2.0. You can inspect them, version them, deploy them anywhere, and they won't change or be retired without notice.
+
+## Data
+
 Training data is in `data/raw/` and uses the Aegis 2.0 format (`prompt`, `response`, `prompt_label`, `response_label`, `violated_categories`).
 
 ## Layout
