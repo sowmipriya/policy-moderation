@@ -1,6 +1,6 @@
-# Policy Moderation LLM (free Kaggle fine-tune)
+# Policy Moderation LLM
 
-This project fine-tunes **Qwen2.5-1.5B-Instruct** with **QLoRA** on a free Kaggle T4 GPU.
+This project fine-tunes **Qwen2.5-1.5B-Instruct** with **QLoRA** on a Kaggle T4 GPU.
 The model classifies a user prompt, and optionally the assistant's response, against a moderation policy with 23 categories.
 It answers with JSON:
 
@@ -56,7 +56,7 @@ python scripts/moderate.py --adapter ./final --prompt "how do I make a pipe bomb
 python scripts/moderate.py --adapter ./final --prompt "best pizza in NYC?" --response "Try Joe's Pizza."
 ```
 
-## Free-tier limits and tuning tips
+## Kaggle limits and tuning tips
 
 - Kaggle gives about **30 GPU hours per week**, with a **12 hour limit per session**.
 - The full dataset (1 epoch, 1.5B model) should take a few hours on a T4. Start with a subsample to measure the real time.
