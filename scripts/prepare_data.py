@@ -4,14 +4,13 @@ Usage:
     python scripts/prepare_data.py            # reads data/raw, writes data/processed
 
 Each output line: {"id", "messages": [system, user, assistant], "prompt_label",
-"response_label", "categories"}. Upload data/processed as a Kaggle Dataset.
+"response_label", "categories"}.
 """
 
 from __future__ import annotations
 
 import collections
 import json
-import shutil
 import sys
 from pathlib import Path
 
@@ -65,9 +64,6 @@ def main() -> None:
         labels = collections.Counter(r["prompt_label"] for r in kept)
         print(f"{split:<10} kept {len(kept):>6} / {len(rows):<6} prompt labels: {dict(labels)}")
 
-    meta = ROOT / "kaggle" / "dataset-metadata.json"
-    if meta.exists():
-        shutil.copy(meta, OUT / "dataset-metadata.json")
     print(f"Wrote {OUT}")
 
 

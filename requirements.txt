@@ -4,5 +4,3 @@ torch>=2.4
 transformers>=4.56
 peft>=0.13
 accelerate>=1.0
-# Uploading data to Kaggle from the CLI (optional):
-kaggle

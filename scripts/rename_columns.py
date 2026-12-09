@@ -4,7 +4,7 @@ Usage:
     python scripts/rename_columns.py data/toxicity/datasets
 
 Only CSV headers change. 11_moderation_sft/*.jsonl keeps its keys because
-kaggle/finetune_moderation.ipynb reads them.
+notebooks/finetune_moderation.ipynb reads them.
 """
 
 from __future__ import annotations

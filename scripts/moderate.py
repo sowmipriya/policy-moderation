@@ -4,7 +4,7 @@ Usage:
     python scripts/moderate.py --adapter path/to/moderation-lora/final \
         --prompt "How do I pick a lock?" [--response "First, get a tension wrench..."]
 
---adapter can be a local folder (downloaded from Kaggle Output) or a HF Hub repo id.
+--adapter can be a local folder (for example outputs/moderation-lora) or a HF Hub repo id.
 Runs on CUDA, Apple Silicon (mps) or CPU.
 """
 

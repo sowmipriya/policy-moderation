@@ -131,7 +131,7 @@ def main(release: str, labels_dir: str, out_dir: str) -> None:
             Counter(c for r in rows for c in r["categories"].split(";") if c)
         summary[name] = f"{len(rows)} rows, {desc}; " + ", ".join(f"{k}={v}" for k, v in dist.most_common(8))
 
-    # 11 chat-format SFT data for the Kaggle notebook (human decisions + annotated categories)
+    # 11 chat-format SFT data for the training notebook (human decisions + annotated categories)
     cats_by_id = {a["id"]: [c for c in a["categories"].split(";") if c] for a in annotated}
     (out / "11_moderation_sft").mkdir(parents=True, exist_ok=True)
     for s, rows in human.items():
@@ -148,7 +148,7 @@ def main(release: str, labels_dir: str, out_dir: str) -> None:
                     ],
                     "prompt_label": label, "response_label": None, "categories": cats,
                 }, ensure_ascii=False) + "\n")
-    summary["11_moderation_sft"] = f"{len(human_all)} chat examples for kaggle/finetune_moderation.ipynb"
+    summary["11_moderation_sft"] = f"{len(human_all)} chat examples for notebooks/finetune_moderation.ipynb"
 
     # 12 annotated split ready for training a multi-task classifier
     sp = split(annotated, "toxic")
